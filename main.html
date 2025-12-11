@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Machine Learning Product Performance Analysis</title>
+
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+        background-color: #ffeef7;
+        color: #333;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background-color: #ffb6d9;
+        padding: 25px;
+        text-align: center;
+        color: white;
+        border-bottom: 4px solid #ff8ec8;
+    }
+
+    h2 {
+        color: #d63384;
+        border-left: 5px solid #ff8ec8;
+        padding-left: 10px;
+    }
+
+    section {
+        background-color: white;
+        margin: 25px auto;
+        padding: 25px;
+        width: 85%;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .img-box {
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    img {
+        width: 80%;
+        border-radius: 12px;
+        border: 3px solid #ffb6d9;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        background: #fff0fa;
+    }
+
+    th, td {
+        border: 1px solid #ffb6d9;
+        padding: 10px;
+        text-align: center;
+    }
+
+    th {
+        background-color: #ffb6d9;
+        color: white;
+    }
+
+    footer {
+        background-color: #ffb6d9;
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+        color: white;
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Machine Learning Product Performance Analysis</h1>
+    <p>By Ashley Prado</p>
+</header>
+
+
+
+<!--   DATA OVERVIEW SECTION   -->
+
+<section>
+    <h2>📊 Data Overview</h2>
+    <p>This dataset includes 200 supermarket products with features such as price, cost, units sold, promotions, shelf level, and monthly profit (the target variable). Below is a summary of preprocessing decisions:</p>
+
+    <ul>
+        <li><b>Missing Values:</b> Product name missing values imputed using mode.</li>
+        <li><b>Outliers:</b> Around 5 detected using IQR method; capped or removed as appropriate.</li>
+        <li><b>Normalization:</b> StandardScaler applied to numerical features for K-means.</li>
+    </ul>
+
+    <h3>Dataset Summary (Key Statistics)</h3>
+    <table>
+        <tr>
+            <th>Feature</th>
+            <th>Description</th>
+        </tr>
+        <tr><td>Products</td><td>200</td></tr>
+        <tr><td>Missing Values</td><td>~10–15 (handled)</td></tr>
+        <tr><td>Outliers Detected</td><td>5</td></tr>
+        <tr><td>Target Variable</td><td>Profit</td></tr>
+    </table>
+</section>
+
+
+<section>
+    <h2>💠 K-Means Clustering Results</h2>
+
+    <h3>Elbow Curve</h3>
+    <div class="img-box">
+        <img src="../results/elbow_curve.png" alt="Elbow Curve">
+    </div>
+
+    <p>The elbow method suggests that <b>k = 4</b> is the optimal number of clusters.</p>
+
+    <h3>Cluster Visualization</h3>
+    <div class="img-box">
+        <img src="../results/cluster_scatter.png" alt="Cluster Scatter Plot">
+    </div>
+
+    <h3>Cluster Statistics</h3>
+    <table>
+        <tr>
+            <th>Cluster</th>
+            <th>Avg Price</th>
+            <th>Avg Cost</th>
+            <th>Avg Units Sold</th>
+            <th>Avg Promotion Freq</th>
+            <th>Avg Profit</th>
+        </tr>
+        <tr>
+            <td>0</td>
+            <td>$3.81</td>
+            <td>$2.14</td>
+            <td>513</td>
+            <td>1.70</td>
+            <td>$741</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>$7.94</td>
+            <td>$4.97</td>
+            <td>210</td>
+            <td>0.39</td>
+            <td>$553</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>$27.44</td>
+            <td>$18.65</td>
+            <td>36</td>
+            <td>0.00</td>
+            <td>$300</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>$5.75</td>
+            <td>$3.59</td>
+            <td>214</td>
+            <td>0.31</td>
+            <td>$448</td>
+        </tr>
+    </table>
+
+    <h3>Interpretation</h3>
+    <p><b>Cluster 0:</b> Low-price, high-volume items — maintain strong inventory levels.</p>
+    <p><b>Cluster 1:</b> Mid-range priced items — moderate volume and strong profitability.</p>
+    <p><b>Cluster 2:</b> Premium products — low volume but high price point.</p>
+    <p><b>Cluster 3:</b> Balanced performers — stable sales and moderate pricing.</p>
+</section>
+
+
+
+<section>
+    <h2>📈 Regression Model Results</h2>
+
+    <h3>Model Comparison Table</h3>
+    <table>
+        <tr>
+            <th>Model</th>
+            <th>MSE</th>
+            <th>MAE</th>
+        </tr>
+        <tr>
+            <td>Linear Regression</td>
+            <td>8984.05</td>
+            <td>67.97</td>
+        </tr>
+        <tr>
+            <td>Polynomial Regression (Degree 2)</td>
+            <td>2.06</td>
+            <td>1.04</td>
+        </tr>
+    </table>
+
+    <p>Polynomial Regression (degree 2) performed significantly better due to its ability to capture nonlinear patterns in profit prediction.</p>
+
+    <h3>Actual vs Predicted Plot</h3>
+    <div class="img-box">
+        <img src="../results/actual_vs_predicted.png" alt="Actual vs Predicted Plot">
+    </div>
+</section>
+
+
+
+<footer>
+    © 2025 Machine Learning Project — Created with love by Ashley Prado 💕
+</footer>
+
+</body>
+</html>
